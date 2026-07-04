@@ -2,8 +2,12 @@
 // Replaces the Next.js server actions / httpOnly-cookie model with a client-side
 // Bearer token kept in localStorage.
 
+// Use a truthy check (not ??): CI passes VITE_API_URL as an empty string when the
+// Actions variable is unset, and "" is not nullish — so ?? would keep "" and every
+// request would resolve relative to the page origin (GitHub Pages) instead of the API.
+const RAW_API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.trim()
 export const API_BASE = (
-  (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000'
+  RAW_API_URL && RAW_API_URL.length > 0 ? RAW_API_URL : 'http://localhost:8000'
 ).replace(/\/$/, '')
 
 export const TOKEN_KEY = 'access_token'
