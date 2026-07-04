@@ -25,7 +25,10 @@ jobs:
         with:
           node-version: '20'
           cache: npm
-      - run: npm ci
+      # `npm install` (not `npm ci`): the lockfile is generated on Windows and omits
+      # Linux-only optional deps (@emnapi/*, platform rollup/oxide binaries), which
+      # would make the strict `npm ci` sync check fail on the Ubuntu runner.
+      - run: npm install --no-audit --no-fund
       - name: Build
         # Set the backend URL as a repo Variable (Settings → Secrets and variables →
         # Actions → Variables): VITE_API_URL = https://<your-railway-app>.up.railway.app
