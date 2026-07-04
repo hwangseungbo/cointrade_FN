@@ -30,11 +30,10 @@ jobs:
       # would make the strict `npm ci` sync check fail on the Ubuntu runner.
       - run: npm install --no-audit --no-fund
       - name: Build
-        # Set the backend URL as a repo Variable (Settings → Secrets and variables →
-        # Actions → Variables): VITE_API_URL = https://<your-railway-app>.up.railway.app
-        # Until then the build falls back to localhost (works only for local dev).
-        env:
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        # The backend URL is committed in `.env.production` (fixed Railway URL), which
+        # Vite loads automatically during `vite build`. Do NOT inject VITE_API_URL here:
+        # an existing (even empty) env var takes priority over .env files in Vite, so an
+        # unset Actions Variable would blank it out and fall back to localhost.
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

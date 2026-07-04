@@ -16,6 +16,15 @@ dist-ssr
 .env
 .env.*.local
 
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# OMC tooling state
+.omc/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
